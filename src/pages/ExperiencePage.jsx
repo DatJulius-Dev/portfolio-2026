@@ -1,135 +1,192 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  Briefcase, GraduationCap, ArrowLeft, 
-  ExternalLink, CheckCircle2, Star, Target, Code2, Rocket, Layout, Globe, Smartphone 
+import {
+  Briefcase,
+  GraduationCap,
+  ArrowLeft,
+  ArrowUpRight,
+  CheckCircle2,
+  Star,
+  Target,
+  Rocket,
+  Layout,
+  Building2,
+  BarChart3,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { BrandLogo } from '../components/BrandLogo';
 
 const fullData = [
   {
     id: 1,
-    type: 'work',
-    role: "Business Analyst",
-    company: "ISOFH",
-    location: "Hà Nội, Việt Nam",
-    period: "2023 - Present",
-    desc: "Chịu trách nhiệm phân tích luồng nghiệp vụ cho các giải pháp y tế số (HIS, EMR). Tối ưu hóa trải nghiệm người dùng và quy trình quản trị bệnh viện.",
+    projectId: 'ubnd-tan-tru',
+    type: 'gov',
+    role: 'Nhân viên Cơ quan Nhà nước',
+    company: 'UBND xã Tân Trụ',
+    location: 'Tân Trụ, Tây Ninh',
+    period: 'Hiện tại',
+    desc: 'Công tác tại Ủy ban nhân dân xã Tân Trụ; phụ trách hỗ trợ hành chính công, tổng hợp báo cáo văn bản (Word/Excel), hỗ trợ kỹ thuật IT và chuyển đổi số cấp cơ sở.',
     achievements: [
-      "Khảo sát và viết tài liệu SRS/BRD cho dự án quản lý bệnh viện thông minh.",
-      "Thiết kế Prototype/Wireframe cho các module quản lý xét nghiệm và chẩn đoán hình ảnh.",
-      "Phối hợp với đội ngũ Dev và QA để đảm bảo sản phẩm đúng yêu cầu khách hàng.",
-      "Quản lý backlog và ưu tiên tính năng dựa trên giá trị kinh doanh."
+      'Hỗ trợ nghiệp vụ hành chính công và tổng hợp báo cáo chuyên đề chuẩn thể thức Nghị định 30.',
+      'Cài đặt, bảo trì máy tính, mạng nội bộ, máy in và hỗ trợ vận hành phần mềm cho cán bộ cơ sở.',
+      'Thúc đẩy ứng dụng CNTT và chuyển đổi số phục vụ người dân tại địa phương.',
     ],
-    techs: ["BPMN 2.0", "Jira", "Figma", "SQL Server", "UML"],
-    color: "#6366f1"
+    techs: ['Hành chính công', 'Chuyển đổi số', 'Word / Excel', 'IT Admin & Support'],
+    color: '#0ea5e9',
   },
   {
     id: 2,
-    type: 'project',
-    role: "BA & Back-End Developer",
-    company: "Beauty Service Platform (Microservices)",
-    period: "01/2025 - 05/2025",
-    desc: "Xây dựng hệ thống quản lý dịch vụ làm đẹp dựa trên kiến trúc Microservices hiện đại.",
+    projectId: 'avery-dennison-da',
+    type: 'data',
+    role: 'Data Analyst & Automation',
+    company: 'Avery Dennison — Xưởng HFE',
+    location: 'Nhà máy (Xưởng HFE)',
+    period: '3 tháng',
+    desc: 'Phân tích dữ liệu sản xuất tại xưởng HFE, thiết lập viết code & tool tự động hóa VBA Macro Excel và phát triển web tự động đánh báo cáo, kiểm tra trạng thái đơn hàng.',
     achievements: [
-      "Xây dựng Auth-Service và Account-Service bằng FastAPI.",
-      "Triển khai bảo mật JWT và hệ thống quản lý tài khoản qua RESTful APIs.",
-      "Thiết kế kiến trúc hệ thống đảm bảo tính mở rộng cao (Scalability)."
+      'Thiết lập, viết code và xây dựng bộ tool tự động hóa VBA Macro Excel để làm sạch, chuẩn hóa và tổng hợp dữ liệu sản xuất hàng loạt.',
+      'Phát triển ứng dụng Web tự động đánh báo cáo và kiểm tra trạng thái đơn hàng phục vụ vận hành trực tiếp tại xưởng HFE của nhà máy.',
+      'Xây dựng báo cáo KPI trực quan giúp ban quản lý xưởng theo dõi tiến độ đơn hàng và cải tiến quy trình nhanh chóng.',
     ],
-    techs: ["FastAPI", "Docker", "Microservices", "JWT"],
-    color: "#ec4899"
+    techs: ['VBA Macro Excel', 'Web Auto-Report', 'Order Tracking', 'Python / SQL', 'KPI Reporting'],
+    color: '#10b981',
   },
   {
     id: 3,
-    type: 'project',
-    role: "Front-End & Back-End Developer",
-    company: "Electronics E-commerce (Flutter)",
-    period: "01/2025 - 05/2025",
-    desc: "Phát triển ứng dụng thương mại điện tử đa nền tảng cho thiết bị điện tử.",
+    projectId: 'isofh-bv-30-4',
+    type: 'work',
+    role: 'Business Analyst (1 tháng)',
+    company: 'ISOFH — Bệnh viện 30/4 (Bộ Công An)',
+    location: 'TP.HCM',
+    period: '25/06/2026 – 25/07/2026',
+    desc: 'Phân tích nghiệp vụ, chuẩn hóa quy trình tiếp đón – khám chữa bệnh và hỗ trợ triển khai hệ thống HIS/EMR tại Bệnh viện 30/4 (Bộ Công An).',
     achievements: [
-      "Phát triển ứng dụng mobile bán Laptop bằng Flutter.",
-      "Xử lý UI/UX, tích hợp API và logic Backend.",
-      "Deploy và kiểm thử thực tế trên thiết bị Realme."
+      'Khảo sát nhanh luồng vận hành thực tế tại các khoa phòng và chuẩn hóa biểu mẫu nghiệp vụ đặc thù.',
+      'Phối hợp đội ngũ Dev & QA xử lý các điểm nghẽn phát sinh, hỗ trợ kiểm thử nghiệm thu (UAT) và bàn giao.',
     ],
-    techs: ["Flutter", "Dart", "Firebase", "Mobile Deployment"],
-    color: "#3b82f6"
+    techs: ['HIS / EMR', 'BPMN 2.0', 'SRS / BRD', 'Jira', 'UAT'],
+    color: '#6366f1',
   },
   {
     id: 4,
-    type: 'project',
-    role: "Team Leader & Lead Developer",
-    company: "Google Maps-Like Android App",
-    period: "09/2024 - 10/2024",
-    desc: "Ứng dụng bản đồ với tính năng định vị và dẫn đường thông minh.",
+    projectId: 'isofh-mat-viet-nga',
+    type: 'work',
+    role: 'Business Analyst (2 tháng)',
+    company: 'ISOFH — Bệnh viện Quốc tế Mắt Việt Nga',
+    location: 'TP.HCM',
+    period: '25/04/2026 – 25/06/2026',
+    desc: 'Phân tích nghiệp vụ chuyên khoa Nhãn khoa, thiết kế luồng khám – cận lâm sàng – phẫu thuật mắt và chuẩn hóa tài liệu đặc tả phần mềm.',
     achievements: [
-      "Dẫn dắt team triển khai các tính năng dựa trên vị trí (Location-based).",
-      "Tối ưu hóa hiệu suất xử lý bản đồ trên Android.",
-      "Thiết kế hệ thống tìm kiếm địa điểm hiệu quả."
+      'Khảo sát và mô hình hóa quy trình chuyên sâu ngành Nhãn khoa (đo khúc xạ, chụp chiếu, chỉ định phẫu thuật và tái khám).',
+      'Thiết kế Wireframe/Prototype trên Figma tối ưu thao tác cho bác sĩ và điều dưỡng chuyên khoa.',
     ],
-    techs: ["Android SDK", "Google Maps API", "Java/Kotlin"],
-    color: "#10b981"
+    techs: ['Ophthalmology HIS', 'Figma', 'Draw.io', 'Jira', 'Confluence'],
+    color: '#8b5cf6',
   },
   {
     id: 5,
-    type: 'project',
-    role: "Team Leader",
-    company: "Algorithm Design: Top-K High-Utility",
-    period: "08/2024 - 12/2024",
-    desc: "Nghiên cứu và triển khai thuật toán khai phá dữ liệu từ Uncertain Databases.",
+    projectId: 'isofh-tu-du',
+    type: 'work',
+    role: 'Business Analyst (3 tháng)',
+    company: 'ISOFH — Bệnh viện Từ Dũ',
+    location: 'TP.HCM',
+    period: '25/01/2026 – 25/04/2026',
+    desc: 'Phân tích nghiệp vụ, thiết kế UX/UI và chuẩn hóa tài liệu hệ thống Quản lý Bệnh viện (HIS) & Bệnh án điện tử (EMR) Sản phụ khoa.',
     achievements: [
-      "Dẫn dắt nhóm nghiên cứu thuật toán tương tác (Interactive Algorithm).",
-      "Phát triển phương pháp tìm kiếm tập mục hữu dụng cao (High-utility itemsets).",
-      "Tối ưu hóa tốc độ xử lý dữ liệu quy mô lớn."
+      'Chuẩn hóa quy trình tiếp nhận bệnh nhân và quản lý bệnh án điện tử (EMR) theo thông tư của Bộ Y tế.',
+      'Áp dụng User-Centered Design giúp y bác sĩ giảm 30% thời gian nhập liệu thủ công tại khoa phòng.',
     ],
-    techs: ["Data Mining", "Algorithms", "Python", "Research"],
-    color: "#f59e0b"
+    techs: ['Figma', 'Draw.io', 'Jira', 'Confluence', 'BPMN 2.0'],
+    color: '#3b82f6',
   },
   {
     id: 6,
-    type: 'project',
-    role: "PM & Team Leader",
-    company: "Movie Ticket Booking System",
-    period: "02/2024 - 05/2024",
-    desc: "Hệ thống đặt vé xem phim trực tuyến hiện đại.",
+    projectId: 'isofh-cho-ray',
+    type: 'work',
+    role: 'Business Analyst (6 tháng)',
+    company: 'ISOFH — Bệnh viện Chợ Rẫy',
+    location: 'TP.HCM',
+    period: '25/07/2025 – 25/01/2026',
+    desc: 'Đặc tả SRS, xây dựng giải pháp báo cáo quản trị thông minh (BI) và liên thông dữ liệu y tế chuẩn HL7/DICOM tại bệnh viện tuyến đầu.',
     achievements: [
-      "Quản lý tiến độ dự án, phân chia Task và đảm bảo vận hành mượt mà.",
-      "Giám sát thiết kế UI/UX và cải thiện tính năng đặt vé.",
-      "Xây dựng luồng thanh toán và quản lý ghế ngồi thời gian thực."
+      'Chủ trì xây dựng tài liệu đặc tả yêu cầu hệ thống (SRS) cho hệ thống báo cáo quản trị BI và liên thông dữ liệu liên khoa.',
+      'Đảm bảo tích hợp mượt mà giữa các chuẩn dữ liệu y tế HL7 và DICOM phục vụ điều phối nguồn lực thời gian thực.',
     ],
-    techs: ["Project Management", "UI/UX", "Web Development"],
-    color: "#ef4444"
+    techs: ['SQL Server', 'C#', 'Figma', 'Jira', 'HL7 / DICOM'],
+    color: '#06b6d4',
   },
   {
     id: 7,
     type: 'project',
-    role: "Business Analyst (BA)",
-    company: "Dental Clinic Management (RHM)",
-    period: "02/2024 - 05/2024",
-    desc: "Phần mềm quản lý phòng khám nha khoa chuyên nghiệp.",
+    role: 'Co-Author & AI Researcher',
+    company: 'Bayes-MedGraph & CarePlus Telehealth Studio',
+    period: '2026 (Cao học KHMT — TDTU)',
+    desc: 'Hai đồ án & bài báo nghiên cứu môn Phân tích Dữ liệu (GVHD: TS. Hồ Thị Linh) về AI chẩn đoán hội thoại hiệu chuẩn Bayes và phân tích 5.000 ca ChatDoctor.',
     achievements: [
-      "Là cầu nối giữa team Dev và Stakeholders.",
-      "Thu thập, phân tích yêu cầu để khớp với nhu cầu kinh doanh.",
-      "Thiết kế Workflow tối ưu hóa trải nghiệm bệnh nhân."
+      'Bayes-MedGraph đạt 73.58% Top-1, 89.31% Top-3 trên 159 ca OSCE, giảm 70.8% ECE và giảm 37.7% số lượt hỏi bệnh.',
+      'CarePlus Telehealth Studio phân tích 5.000 ca ChatDoctor (OLS R² = 0.8502) và ma trận quyết định EMV/CARA đề xuất Hybrid Triage.',
+      'Xây dựng ứng dụng demo tương tác trực quan bằng Python & Streamlit.',
     ],
-    techs: ["Requirement Analysis", "Workflow Design", "Documentation"],
-    color: "#06b6d4"
+    techs: ['Python', 'Dynamic Bayesian', 'Knowledge Graph', 'Streamlit', 'Decision Analysis'],
+    color: '#a855f7',
   },
   {
     id: 8,
-    type: 'edu',
-    role: "Software Engineering student",
-    company: "TDTU (Ton Duc Thang University)",
-    location: "Quận 7, TP. HCM",
-    period: "2023 - Present",
-    desc: "Chương trình Kỹ thuật Phần mềm với định hướng chuyên sâu về quy trình và kiến trúc.",
+    type: 'project',
+    role: 'Creator & Full-Stack AI Engineer',
+    company: 'Sen AI Bot (Zalo & Telegram) & EduExam Pro',
+    period: '2025 – 2026',
+    desc: 'Phát triển hệ thống trợ lý AI đa nền tảng Sen AI Bot và nền tảng web kiểm tra chấm điểm tự động chống gian lận EduExam Pro.',
     achievements: [
-      "Top 100 Finalist - Web3 Hackfest 2025 (MetaHeritage Project).",
-      "Thành thạo quy trình Agile/Scrum trong phát triển dự án nhóm.",
-      "Nền tảng vững chắc về cấu trúc dữ liệu và giải thuật."
+      'Sen AI Bot: Kiến trúc Node.js Zalo Bridge + Python FastAPI Brain, định tuyến Gemini/Groq/GitHub Models, vận hành 24/7 trên Render + Cron-job + UptimeRobot.',
+      'EduExam Pro: Web thi trực tuyến cho khối THPT (10–12), nhập đề từ Word/Excel/CSV, chấm điểm tự động và cảnh báo chống gian lận thời gian thực.',
     ],
-    techs: ["Software Architecture", "Agile", "System Thinking"],
-    color: "#dc2626"
-  }
+    techs: ['FastAPI', 'Node.js', 'Render', 'UptimeRobot', 'Google Apps Script'],
+    color: '#14b8a6',
+  },
+  {
+    id: 9,
+    type: 'project',
+    role: 'BA & Backend Developer',
+    company: 'RecoMart, BigData FakeJob & SOA Suite',
+    period: '2025',
+    desc: 'Hệ thống gợi ý lai Deep Hybrid NCF, phát hiện tin tuyển dụng giả mạo (Big Data) và kiến trúc hướng dịch vụ (SOA).',
+    achievements: [
+      'Xây dựng hệ gợi ý lai RecoMart (FastAPI + Flutter + Docker) kết hợp Neural Collaborative Filtering.',
+      'Triển khai pipeline phát hiện tin tuyển dụng giả mạo (BigData_FakeJob) và hệ thống API chuẩn SOA bằng Python.',
+    ],
+    techs: ['FastAPI', 'Docker', 'Big Data / ML', 'SOA', 'Flutter'],
+    color: '#ec4899',
+  },
+  {
+    id: 10,
+    type: 'project',
+    role: 'Team Leader & PM / BA',
+    company: 'Google Maps Android App & Dental Clinic (RHM)',
+    period: '2024',
+    desc: 'Ứng dụng bản đồ định vị dẫn đường Android và quản lý dự án hệ thống đặt vé xem phim / quản lý phòng khám Răng Hàm Mặt.',
+    achievements: [
+      'Dẫn dắt nhóm phát triển ứng dụng bản đồ Android (Google Maps API) và chuẩn hóa luồng nghiệp vụ phòng khám RHM (TSQL).',
+    ],
+    techs: ['Android SDK', 'Google Maps API', 'TSQL', 'Project Management'],
+    color: '#f59e0b',
+  },
+  {
+    id: 11,
+    type: 'edu',
+    role: 'Software Engineering & Master CS',
+    company: 'Đại học Tôn Đức Thắng (TDTU)',
+    location: 'Quận 7, TP.HCM',
+    period: '2023 – Hiện tại',
+    desc: 'Đào tạo Kỹ thuật Phần mềm và nghiên cứu chuyên sâu chương trình Cao học Khoa học Máy tính.',
+    achievements: [
+      'Top 100 Finalist — Web3 Hackfest 2025 (Dự án MetaHeritage).',
+      'Sinh viên 5 Tốt các năm học 2023, 2024; Nghiên cứu khoa học cấp Khoa về Chatbot Tư vấn Thuế.',
+      'Hoàn thành 6 bài báo/đồ án nghiên cứu (PGM Bayes Nhân quả, Bayes-MedGraph, ChatDoctor, WaferMap Data Mining, Computer Vision) về AI Y tế, Hệ gợi ý lai và Khai phá dữ liệu lớn.',
+    ],
+    techs: ['Software Architecture', 'Data Analysis', 'AI Research', 'Agile/Scrum'],
+    color: '#dc2626',
+  },
 ];
 
 const ExperiencePage = () => {
@@ -138,155 +195,176 @@ const ExperiencePage = () => {
   }, []);
 
   const getIcon = (type) => {
-    switch(type) {
-      case 'work': return <Briefcase size={28} />;
-      case 'edu': return <GraduationCap size={28} />;
-      case 'project': return <Rocket size={28} />;
-      default: return <Layout size={28} />;
+    switch (type) {
+      case 'gov':
+        return <Building2 size={24} />;
+      case 'data':
+        return <BarChart3 size={24} />;
+      case 'work':
+        return <Briefcase size={24} />;
+      case 'edu':
+        return <GraduationCap size={24} />;
+      case 'project':
+        return <Rocket size={24} />;
+      default:
+        return <Layout size={24} />;
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#020617] text-slate-200 font-sans selection:bg-indigo-500/30">
-      {/* Background Decor */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-blue-600/10 blur-[120px] rounded-full" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-indigo-600/10 blur-[120px] rounded-full" />
-      </div>
+    <div className="min-h-screen bg-[#030816] text-slate-200 font-sans selection:bg-indigo-500/30 relative">
+      {/* Lightweight Radial Gradient Decor */}
+      <div
+        className="fixed inset-0 pointer-events-none"
+        style={{
+          backgroundImage:
+            'radial-gradient(640px circle at 15% 15%, rgba(59,130,246,0.14), transparent 70%), radial-gradient(640px circle at 85% 80%, rgba(99,102,241,0.12), transparent 70%)',
+        }}
+      />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 py-20">
-        
-        {/* Header Navigation */}
-        <nav className="mb-20">
-          <Link to="/" className="group inline-flex items-center gap-2 text-slate-400 hover:text-white transition-all">
-            <div className="p-2 rounded-full bg-white/5 border border-white/10 group-hover:border-blue-500/50 transition-colors">
-              <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" />
-            </div>
-            <span className="font-black uppercase tracking-[0.2em] text-[10px]">Back to Ecosystem</span>
+      <div className="relative z-10 max-w-6xl mx-auto px-6 py-12 md:py-16">
+        {/* Header Navigation with Clickable BrandLogo */}
+        <nav className="mb-14 flex items-center justify-between gap-4">
+          <BrandLogo />
+          <Link
+            to="/"
+            className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:border-blue-500/50 transition-all"
+          >
+            <ArrowLeft
+              size={16}
+              className="group-hover:-translate-x-1 transition-transform"
+            />
+            <span className="font-extrabold uppercase tracking-[0.16em] text-[11px]">
+              Trang chủ
+            </span>
           </Link>
         </nav>
 
         {/* Page Title */}
-        <header className="mb-40">
+        <header className="mb-24 md:mb-28">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="flex flex-col gap-4"
           >
-            <div className="flex items-center gap-4 mb-4">
-              <span className="w-12 h-[2px] bg-blue-600"></span>
-              <span className="text-blue-500 font-black text-xs uppercase tracking-[0.4em]">Portfolio Chronology</span>
+            <div className="flex items-center gap-4 mb-2">
+              <span className="w-12 h-[2px] bg-blue-600" />
+              <span className="text-blue-400 font-extrabold text-xs uppercase tracking-[0.35em]">
+                Portfolio Chronology
+              </span>
             </div>
-            <h1 className="text-7xl md:text-9xl font-black tracking-tighter text-white italic leading-[0.8]">
+            <h1 className="text-5xl md:text-8xl font-black tracking-tight text-white italic leading-[0.95]">
               MASTER <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400">
+              <span className="inline-block pr-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-cyan-400">
                 HISTORY
               </span>
             </h1>
-            <p className="max-w-2xl text-slate-400 text-lg leading-relaxed mt-10 font-medium border-l-4 border-blue-600 pl-8">
-              Tổng hợp các cột mốc nghề nghiệp, đồ án kỹ thuật và hành trình nghiên cứu thuật toán từ 2023 đến nay. Bản quyền thuộc về <span className="text-white font-bold">Huỳnh Hoàng Tiến Đạt</span>.
+            <p className="max-w-2xl text-slate-400 text-base md:text-lg leading-relaxed mt-6 font-medium border-l-4 border-blue-600 pl-6">
+              Toàn bộ hành trình công tác của{' '}
+              <span className="text-white font-bold">Huỳnh Hoàng Tiến Đạt</span>{' '}
+              — từ UBND xã Tân Trụ, Data Analyst &amp; VBA/Web Automation tại xưởng HFE Avery Dennison đến 12 tháng Business Analyst (25/07/2025 – 25/07/2026) qua 4 bệnh viện lớn cùng ISOFH.
             </p>
           </motion.div>
         </header>
 
         {/* Timeline Content */}
-        <div className="space-y-48">
+        <div className="space-y-20 md:space-y-24">
           {fullData.map((item, index) => (
-            <motion.section 
+            <motion.section
               key={item.id}
-              initial={{ opacity: 0, y: 100 }}
+              initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="grid md:grid-cols-2 gap-16 items-start relative"
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.45, ease: 'easeOut' }}
+              className="grid md:grid-cols-2 gap-10 md:gap-14 items-start relative"
             >
-              {/* Index Number Background */}
-              <div className="absolute -left-20 top-0 text-[12rem] font-black text-white/[0.02] pointer-events-none hidden lg:block">
-                0{index + 1}
+              <div className="absolute -left-20 top-0 text-[8rem] font-black text-white/[0.02] pointer-events-none hidden lg:block font-mono">
+                {String(index + 1).padStart(2, '0')}
               </div>
 
-              {/* Left Column: Context */}
-              <div className="sticky top-32 z-10">
-                <div className="flex items-center gap-5 mb-8">
-                  <motion.div 
-                    whileHover={{ rotate: 15, scale: 1.1 }}
-                    className="w-16 h-16 rounded-2xl flex items-center justify-center text-white shadow-2xl" 
-                    style={{ backgroundColor: item.color }}>
+              {/* Left Column */}
+              <div className="md:sticky md:top-24 z-10">
+                <div className="flex items-center gap-4 mb-5">
+                  <div
+                    className="w-13 h-13 p-3.5 shrink-0 rounded-2xl flex items-center justify-center text-white shadow-xl"
+                    style={{ backgroundColor: item.color }}
+                  >
                     {getIcon(item.type)}
-                  </motion.div>
+                  </div>
                   <div>
-                    <span className="text-slate-500 font-black uppercase tracking-[0.2em] text-[10px]">
+                    <span className="text-cyan-300 font-mono font-bold uppercase tracking-[0.14em] text-[11px]">
                       {item.period}
                     </span>
-                    <h2 className="text-4xl font-black text-white uppercase tracking-tighter leading-none mt-1">
+                    <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight leading-snug mt-0.5">
                       {item.company}
                     </h2>
                   </div>
                 </div>
-                
-                <p className="text-xl text-slate-300 font-semibold leading-relaxed mb-8 italic">
+
+                <p className="text-base text-slate-300 font-medium leading-relaxed mb-5 italic">
                   "{item.desc}"
                 </p>
 
                 <div className="flex flex-wrap gap-2">
-                  {item.techs.map(tech => (
-                    <span key={tech} className="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-[10px] font-black text-slate-400 uppercase tracking-widest hover:border-blue-500/50 hover:text-blue-400 transition-all cursor-default">
+                  {item.techs.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-xl text-[11px] font-bold text-slate-300 tracking-wide"
+                    >
                       {tech}
                     </span>
                   ))}
                 </div>
               </div>
 
-              {/* Right Column: Achievements Card */}
-              <div className="relative group">
-                {/* Glow Effect */}
-                <div className="absolute -inset-4 bg-gradient-to-br from-blue-600/10 to-transparent rounded-[3rem] blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                
-                <div className="relative bg-slate-900/40 border border-white/10 p-10 md:p-14 rounded-[3rem] backdrop-blur-xl shadow-2xl group-hover:border-blue-500/30 transition-all duration-500">
-                  <div className="flex items-center justify-between mb-12">
-                    <div className="flex items-center gap-3 text-blue-400 font-black uppercase tracking-[0.3em] text-[10px]">
-                      <Target size={18} />
-                      <span>Deliverables & Roles</span>
-                    </div>
-                    <Star size={20} className="text-yellow-500/50 group-hover:text-yellow-500 transition-colors" />
+              {/* Right Column */}
+              <div className="relative bg-slate-900/60 border border-white/10 p-7 md:p-10 rounded-[2rem] shadow-2xl hover:border-blue-500/30 transition-colors">
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center gap-2.5 text-blue-400 font-extrabold uppercase tracking-[0.22em] text-[10px]">
+                    <Target size={15} />
+                    <span>Kết quả &amp; Vai trò</span>
                   </div>
+                  <Star size={17} className="text-yellow-500/60" />
+                </div>
 
-                  <ul className="space-y-8">
-                    {item.achievements.map((ach, i) => (
-                      <li key={i} className="flex gap-6 group/item">
-                        <div className="mt-1 shrink-0 w-6 h-6 rounded-full bg-blue-600/10 border border-blue-600/20 flex items-center justify-center group-hover/item:scale-110 transition-transform">
-                          <CheckCircle2 size={14} className="text-blue-500" />
-                        </div>
-                        <span className="text-slate-300 leading-relaxed font-medium group-hover/item:text-white transition-colors">
-                          {ach}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
+                <ul className="space-y-4">
+                  {item.achievements.map((ach, i) => (
+                    <li key={i} className="flex gap-3.5">
+                      <div className="mt-1 shrink-0 w-5 h-5 rounded-full bg-blue-600/15 border border-blue-500/25 flex items-center justify-center">
+                        <CheckCircle2 size={13} className="text-blue-400" />
+                      </div>
+                      <span className="text-slate-300 text-sm md:text-base leading-relaxed font-medium">
+                        {ach}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
 
-                  <div className="mt-16 pt-10 border-t border-white/5 flex justify-between items-center">
-                    <div className="px-4 py-2 bg-white/5 rounded-full border border-white/10">
-                      <span className="text-[10px] font-black text-blue-400 uppercase tracking-widest italic">{item.role}</span>
-                    </div>
-                    <motion.button 
-                      whileHover={{ scale: 1.1 }}
-                      whileTap={{ scale: 0.9 }}
-                      className="p-4 bg-white/5 rounded-2xl hover:bg-blue-600 transition-all text-white border border-white/10"
+                <div className="mt-8 pt-5 border-t border-white/10 flex flex-wrap justify-between items-center gap-4">
+                  <div className="px-3.5 py-1.5 bg-white/5 rounded-full border border-white/10">
+                    <span className="text-[11px] font-extrabold text-blue-300 uppercase tracking-wider">
+                      {item.role}
+                    </span>
+                  </div>
+                  {item.projectId && (
+                    <Link
+                      to={`/project/${item.projectId}`}
+                      className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white text-xs font-bold rounded-xl border border-blue-500/30 transition-all"
                     >
-                      <ExternalLink size={20} />
-                    </motion.button>
-                  </div>
+                      Xem chi tiết <ArrowUpRight size={15} />
+                    </Link>
+                  )}
                 </div>
               </div>
             </motion.section>
           ))}
         </div>
-        
-        {/* Final Footer Label */}
-        <div className="mt-40 text-center">
-           <p className="text-slate-600 font-mono text-xs uppercase tracking-[0.5em]">
-             End of History — © 2026 Huynh Hoang Tien Dat
-           </p>
+
+        {/* Footer Label */}
+        <div className="mt-28 text-center">
+          <p className="text-slate-500 font-mono text-xs uppercase tracking-[0.35em]">
+            End of History — © 2026 Huỳnh Hoàng Tiến Đạt
+          </p>
         </div>
       </div>
     </div>

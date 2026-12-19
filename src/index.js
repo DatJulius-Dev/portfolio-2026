@@ -2,20 +2,33 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 
-// --- PHẦN FIX THANH SCROLL ---
-// Đoạn code này giúp ẩn thanh cuộn để Portfolio của một Full-stack Specialist 
-// trông chuyên nghiệp và mượt mà hơn trên mọi trình duyệt.
+// Tối ưu kiểu chữ tiếng Việt, smooth scroll và thanh cuộn tối giản
 const style = document.createElement('style');
 style.textContent = `
-  /* Ẩn thanh cuộn cho Chrome, Safari và Opera */
-  ::-webkit-scrollbar {
-    display: none;
-  }
-  /* Ẩn thanh cuộn cho IE, Edge và Firefox */
   html {
-    -ms-overflow-style: none;  
-    scrollbar-width: none;  
     scroll-behavior: smooth;
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #020617;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(59, 130, 246, 0.35);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(59, 130, 246, 0.65);
   }
 `;
 document.head.append(style);

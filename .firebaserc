@@ -1,5 +1,15 @@
 {
   "projects": {
     "default": "my-portfolio-cv-fd415"
-  }
+  },
+  "targets": {
+    "my-portfolio-cv-fd415": {
+      "hosting": {
+        "main": [
+          "datjulius"
+        ]
+      }
+    }
+  },
+  "etags": {}
 }
